@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farm Fresh | Plants & Landscaping in Siliguri</title>
+<meta name="description" content="Shop indoor plants, flowering plants, fruit trees, lawn grass and hedges from Farm Fresh, Siliguri.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#FAF9F6;color:#1B4332;scroll-behavior:smooth}
+.scrollbar-hide::-webkit-scrollbar{display:none}.scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #D97706;outline-offset:2px}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+<div class="bg-[#1B4332] text-[#D8F3DC] text-xs sm:text-sm py-2 px-4 text-center font-medium">Siliguri &amp; Nearby Areas Only • <b class="text-white">24-Hour Delivery</b> • Installation Charges Extra • <span class="bg-[#D97706] text-white px-2 py-0.5 rounded-full font-bold ml-1">₹100 OFF above ₹1,000</span></div>
+<header class="sticky top-0 z-30 bg-[#FAF9F6]/95 backdrop-blur border-b border-[#1B4332]/10">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+  <a href="#" class="flex items-center gap-2.5"><div class="w-10 h-10 rounded-xl bg-[#1B4332] text-white flex items-center justify-center font-extrabold text-lg">FF</div><div><h1 class="text-xl font-extrabold tracking-tight leading-none">Farm Fresh</h1><p class="text-[11px] font-medium opacity-70 mt-0.5">Siliguri Nursery &amp; Landscaping</p></div></a>
+  <nav class="hidden md:flex items-center gap-6 text-sm font-semibold opacity-80"><a href="#catalog">Catalog</a><a href="#offers">Offers</a><a href="#service-terms">Delivery &amp; Setup</a></nav>
+  <button onclick="toggleCart(true)" class="flex items-center gap-2 bg-[#1B4332] text-white px-4 py-2.5 rounded-xl font-semibold text-sm">Cart <span id="header-cart-count" class="bg-[#D97706] text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span></button>
+ </div>
+</header>
+<section class="bg-gradient-to-br from-[#D8F3DC]/65 via-[#FAF9F6] to-[#D8F3DC]/30 border-b border-[#1B4332]/10">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14"><div class="max-w-2xl">
+  <span class="inline-flex bg-[#D8F3DC] text-xs font-bold px-3 py-1 rounded-full mb-4">Serving Siliguri &amp; Nearby Areas • Delivery Within 24 Hours</span>
+  <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">Fresh Plants for Your Home &amp; Garden in Siliguri.</h2>
+  <p class="mt-4 text-base sm:text-lg opacity-80 leading-relaxed">Order plants by category from <b>Farm Fresh</b> with fast local delivery. On-site plantation and installation are available at extra charges.</p>
+  <div class="mt-6 flex flex-wrap gap-3"><a href="#catalog" class="bg-[#1B4332] text-white font-bold px-6 py-3 rounded-xl text-sm">Browse Plants</a><a href="#offers" class="bg-white border border-[#1B4332]/20 font-bold px-6 py-3 rounded-xl text-sm">₹100 OFF Offer</a></div>
+ </div></div>
+</section>
+<section id="offers" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 w-full"><div class="bg-[#1B4332] rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+ <div><span class="inline-block bg-[#D97706] text-xs font-extrabold uppercase px-3 py-1 rounded-full mb-2">Special Offer</span><h3 class="text-2xl sm:text-3xl font-extrabold">₹100 OFF on Bill Amount Above ₹1,000</h3><p class="text-[#D8F3DC] text-sm mt-2">Automatically applied when your plant subtotal is above ₹1,000.</p></div>
+ <div class="bg-white/10 border border-white/20 rounded-xl p-4 w-full md:w-64"><p class="text-xs text-[#D8F3DC] uppercase font-bold">Offer Tracker</p><p id="offer-banner-status" class="text-sm font-bold mt-1">Add plants above ₹1,000 for ₹100 OFF</p><div class="w-full bg-white/20 h-2 rounded-full mt-2.5 overflow-hidden"><div id="offer-progress-bar" class="bg-[#D97706] h-full transition-all" style="width:0%"></div></div></div>
+</div></section>
+<main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full">
+ <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6"><div><h3 class="text-2xl font-extrabold">Shop by Category</h3><p class="text-sm opacity-70">Prices shown below each plant • Add items to your cart</p></div><input id="search-input" type="search" oninput="renderProducts()" placeholder="Search plants..." class="w-full sm:w-64 px-4 py-2 bg-white border border-[#1B4332]/20 rounded-xl text-sm"></div>
+ <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 scrollbar-hide"></div><div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+</main>
+<section id="service-terms" class="bg-[#D8F3DC]/40 border-t border-[#1B4332]/10 py-10"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+ <div class="bg-white p-5 rounded-2xl border border-[#1B4332]/10"><h4 class="font-bold">Siliguri &amp; Nearby Only</h4><p class="text-sm opacity-75 mt-1">Serving Sevoke Road, Matigara, Pradhan Nagar, Hakim Para, Salugara, Sonapur and nearby localities.</p></div>
+ <div class="bg-white p-5 rounded-2xl border border-[#1B4332]/10"><h4 class="font-bold">Delivery Within 24 Hours</h4><p class="text-sm opacity-75 mt-1">Delivery within 24 hours after order confirmation, subject to availability and address confirmation.</p></div>
+ <div class="bg-white p-5 rounded-2xl border border-[#1B4332]/10"><h4 class="font-bold">Installation Charges Extra</h4><p class="text-sm opacity-75 mt-1">Plantation, repotting and lawn laying are available on request at additional cost.</p></div>
+</div></section>
+<footer class="bg-[#1B4332] text-[#D8F3DC] py-8 px-4 text-center text-sm"><p class="font-bold text-white text-base">Farm Fresh — Siliguri</p><p class="mt-1 text-xs opacity-80">Local plant delivery • Installation available on request</p><p class="mt-2 text-xs">WhatsApp: +91 62951 80371</p></footer>
+<div id="floating-cart-bar" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-30 bg-[#1B4332] text-white p-4 rounded-2xl shadow-xl flex items-center justify-between"><div><p id="floating-cart-summary" class="text-xs text-[#D8F3DC]">0 items</p><p id="floating-cart-total" class="text-lg font-extrabold">₹0</p></div><button onclick="toggleCart(true)" class="bg-[#D97706] text-white font-bold px-4 py-2.5 rounded-xl text-sm">Open Cart</button></div>
+<div id="cart-modal" class="hidden fixed inset-0 z-50 flex justify-end bg-black/50" onclick="if(event.target===this)toggleCart(false)">
+ <div class="bg-[#FAF9F6] w-full max-w-md h-full flex flex-col shadow-2xl">
+  <div class="p-5 bg-[#1B4332] text-white flex items-center justify-between"><div><h3 class="text-lg font-extrabold">Farm Fresh Cart</h3><p class="text-xs text-[#D8F3DC]">Siliguri Only • 24-Hour Delivery</p></div><button onclick="toggleCart(false)" class="w-9 h-9 rounded-lg bg-white/10 font-bold">X</button></div>
+  <div id="cart-offer-strip" class="bg-[#D8F3DC] px-5 py-2.5 text-xs font-bold border-b border-[#1B4332]/10">Add plants above ₹1,000 to get ₹100 OFF.</div>
+  <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+  <div class="p-5 bg-white border-t border-[#1B4332]/10 space-y-3">
+   <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#FAF9F6] border border-[#1B4332]/15"><input type="checkbox" id="installation-checkbox" onchange="renderCart()" class="mt-1"><span class="text-xs"><b class="block">Request On-Site Installation</b><span class="opacity-70">Installation charges extra (quoted separately).</span></span></label>
+   <div class="grid grid-cols-2 gap-2"><input id="customer-name" type="text" placeholder="Your Name *" class="min-w-0 px-3 py-2 text-xs border rounded-lg"><select id="siliguri-area" class="min-w-0 px-3 py-2 text-xs border rounded-lg bg-white"><option value="">Siliguri Area *</option><option>Sevoke Road</option><option>Matigara</option><option>Pradhan Nagar</option><option>Hakim Para / Ashram Para</option><option>Salugara</option><option>Sonapur</option><option>Milanpally / Deshbandhu Para</option><option>Nearby Siliguri Area</option></select></div>
+   <input id="customer-address" type="text" placeholder="Full Address / Landmark near Siliguri *" class="w-full px-3 py-2 text-xs border rounded-lg">
+   <div class="pt-2 border-t border-dashed space-y-1 text-sm"><div class="flex justify-between opacity-80"><span>Subtotal</span><b id="bill-subtotal">₹0</b></div><div id="bill-discount-row" class="hidden flex justify-between text-emerald-700 font-bold"><span>Offer discount</span><span>- ₹100</span></div><div class="flex justify-between text-xs opacity-70"><span>Delivery</span><b>Included</b></div><div id="bill-install-row" class="hidden flex justify-between text-xs text-[#D97706] font-semibold"><span>Installation</span><span>Extra</span></div><div class="flex justify-between text-base font-extrabold pt-1 border-t"><span>Bill Amount</span><span id="bill-final-total">₹0</span></div></div>
+   <button onclick="placeOrderWhatsApp()" class="w-full bg-[#1B4332] text-white font-bold py-3 rounded-xl text-sm">Send Order on WhatsApp</button><p class="text-[10px] text-center opacity-60">Your order is a request until confirmed by Farm Fresh.</p>
+  </div>
+ </div>
+</div>
+<script>
+const FARM_FRESH_WHATSAPP="916295180371";
+const PLANTS=[
+{id:1,name:"Monstera Deliciosa",category:"Indoor Plants",price:450,unit:"8-inch Pot",image:"https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=700",description:"Split-leaf indoor plant for bright corners and living spaces."},
+{id:2,name:"Snake Plant",category:"Indoor Plants",price:250,unit:"6-inch Pot",image:"https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=700",description:"Hardy upright indoor plant suited for homes and offices."},
+{id:3,name:"Peace Lily",category:"Indoor Plants",price:320,unit:"6-inch Pot",image:"https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=700",description:"Deep green leaves with white blooms for shaded indoor spots."},
+{id:4,name:"ZZ Plant",category:"Indoor Plants",price:380,unit:"6-inch Pot",image:"https://images.unsplash.com/photo-1593482892290-f54927ae1bb6?w=700",description:"Glossy low-maintenance foliage for low-light rooms."},
+{id:5,name:"Bougainvillea",category:"Outdoor & Flowering",price:280,unit:"8-inch Bag",image:"https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=700",description:"Sun-loving flowering plant for balconies, gates, and walls."},
+{id:6,name:"Areca Palm",category:"Outdoor & Flowering",price:420,unit:"10-inch Pot",image:"https://images.unsplash.com/photo-1512428813834-c702c7702b78?w=700",description:"Feathery multi-stem palm for patios, verandas, and lobbies."},
+{id:7,name:"Hibiscus",category:"Outdoor & Flowering",price:180,unit:"6-inch Bag",image:"https://images.unsplash.com/photo-1597848212624-e6c3b3e4e8b4?w=700",description:"Flowering shrub suited for sunny yards and outdoor pots."},
+{id:8,name:"Grafted Mango Sapling",category:"Fruit Trees",price:350,unit:"3 ft Bag",image:"https://images.unsplash.com/photo-1553279768-865429fa0078?w=700",description:"Grafted fruit sapling for home gardens and plots."},
+{id:9,name:"Assam Lemon",category:"Fruit Trees",price:220,unit:"2.5 ft Bag",image:"https://images.unsplash.com/photo-1590502593747-42a996133562?w=700",description:"Aromatic lemon plant for home gardens."},
+{id:10,name:"Mexican Carpet Grass",category:"Lawn & Hedges",price:45,unit:"Per Sq. Ft.",image:"https://images.unsplash.com/photo-1558904541-efa843a96f01?w=700",description:"Lawn grass turf; installation charges extra."},
+{id:11,name:"Golden Duranta",category:"Lawn & Hedges",price:60,unit:"Polybag",image:"https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=700",description:"Bright golden-green hedge plant for garden borders."}
+];
+let selectedCategory="All",cart={};
+const money=n=>"₹"+Number(n).toLocaleString("en-IN");
+function initCategories(){const cats=["All",...new Set(PLANTS.map(p=>p.category))];document.getElementById("category-tabs").innerHTML=cats.map(c=>`<button onclick="selectCategory(${JSON.stringify(c)})" class="whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold ${c===selectedCategory?"bg-[#1B4332] text-white":"bg-white border border-[#1B4332]/15"}">${c}</button>`).join("")}
+function selectCategory(c){selectedCategory=c;initCategories();renderProducts()}
+function renderProducts(){const q=document.getElementById("search-input").value.trim().toLowerCase();const list=PLANTS.filter(p=>(selectedCategory==="All"||p.category===selectedCategory)&&[p.name,p.category,p.description].some(v=>v.toLowerCase().includes(q)));const grid=document.getElementById("product-grid");if(!list.length){grid.innerHTML='<div class="col-span-full text-center py-12 bg-white rounded-2xl">No plants found. Try another search.</div>';return}
+grid.innerHTML=list.map(p=>{const qty=cart[p.id]||0;return `<article class="bg-white rounded-2xl border ${qty?"border-[#1B4332] ring-2 ring-[#1B4332]/10":"border-[#1B4332]/10"} overflow-hidden shadow-sm flex flex-col"><div class="relative aspect-[4/3] bg-[#D8F3DC]/40 overflow-hidden"><img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"600\" height=\"450\"><rect width=\"100%\" height=\"100%\" fill=\"#D8F3DC\"/><text x=\"50%\" y=\"50%\" text-anchor=\"middle\" fill=\"#1B4332\" font-size=\"28\">${p.name}</text></svg>')"><span class="absolute top-3 left-3 bg-white/95 text-xs font-bold px-2.5 py-1 rounded-full">${p.category}</span></div><div class="p-4 flex flex-col flex-1"><h4 class="font-extrabold text-lg">${p.name}</h4><p class="text-xs opacity-60 mt-1">${p.unit}</p><p class="text-sm opacity-75 mt-2 flex-1">${p.description}</p><div class="flex items-center justify-between mt-4 gap-2"><div><p class="text-xl font-extrabold">${money(p.price)}</p><p class="text-[10px] opacity-60">${p.unit==="Per Sq. Ft."?"per sq. ft.":"per plant"}</p></div>${qty?`<div class="flex items-center gap-2"><button onclick="changeQty(${p.id},-1)" class="w-9 h-9 rounded-lg border font-bold">−</button><b>${qty}</b><button onclick="changeQty(${p.id},1)" class="w-9 h-9 rounded-lg bg-[#1B4332] text-white font-bold">+</button></div>`:`<button onclick="changeQty(${p.id},1)" class="bg-[#1B4332] text-white px-4 py-2.5 rounded-xl text-sm font-bold">Add to Cart</button>`}</div></div></article>`}).join("")}
+function changeQty(id,delta){cart[id]=Math.max(0,(cart[id]||0)+delta);if(!cart[id])delete cart[id];renderProducts();updateCartSummary();if(!document.getElementById("cart-modal").classList.contains("hidden"))renderCart()}
+function subtotal(){return Object.entries(cart).reduce((s,[id,q])=>s+PLANTS.find(p=>p.id===Number(id)).price*q,0)}
+function discount(){return subtotal()>1000?100:0}
+function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function updateCartSummary(){const sub=subtotal(),n=count();document.getElementById("header-cart-count").textContent=n;document.getElementById("floating-cart-summary").textContent=`${n} item${n===1?"":"s"}`;document.getElementById("floating-cart-total").textContent=money(sub-discount());document.getElementById("floating-cart-bar").classList.toggle("hidden",n===0);const pct=Math.min(100,sub/1000*100);document.getElementById("offer-progress-bar").style.width=pct+"%";document.getElementById("offer-banner-status").textContent=sub>1000?"₹100 discount unlocked!":`Add ${money(Math.max(0,1001-sub))} more for ₹100 OFF`}
+function renderCart(){const box=document.getElementById("cart-items-container");const entries=Object.entries(cart);box.innerHTML=entries.length?entries.map(([id,q])=>{const p=PLANTS.find(x=>x.id===Number(id));return `<div class="bg-white border rounded-xl p-3 flex items-center justify-between gap-3"><div class="min-w-0"><b class="text-sm">${p.name}</b><p class="text-xs opacity-60">${money(p.price)} × ${q}</p><p class="text-sm font-bold mt-1">${money(p.price*q)}</p></div><div class="flex items-center gap-2"><button onclick="changeQty(${p.id},-1)" class="w-8 h-8 border rounded-lg">−</button><b>${q}</b><button onclick="changeQty(${p.id},1)" class="w-8 h-8 bg-[#1B4332] text-white rounded-lg">+</button></div></div>`}).join(""):'<div class="text-center py-12 opacity-60">Your cart is empty. Add some plants to get started.</div>';
+const s=subtotal(),d=discount(),install=document.getElementById("installation-checkbox").checked;document.getElementById("cart-offer-strip").textContent=d?"Congratulations! ₹100 discount applied.":`Add ${money(Math.max(0,1001-s))} more to unlock ₹100 OFF.`;document.getElementById("bill-subtotal").textContent=money(s);document.getElementById("bill-discount-row").classList.toggle("hidden",!d);document.getElementById("bill-install-row").classList.toggle("hidden",!install);document.getElementById("bill-final-total").textContent=money(s-d);updateCartSummary()}
+function toggleCart(open){document.getElementById("cart-modal").classList.toggle("hidden",!open);if(open)renderCart()}
+function placeOrderWhatsApp(){if(!count()){alert("Your cart is empty. Please add plants first.");return}const name=document.getElementById("customer-name").value.trim(),area=document.getElementById("siliguri-area").value,address=document.getElementById("customer-address").value.trim();if(!name||!area||!address){alert("Please enter your name, Siliguri area and full address.");return}
+const lines=Object.entries(cart).map(([id,q])=>{const p=PLANTS.find(x=>x.id===Number(id));return `• ${p.name} (${p.unit}) × ${q} = ${money(p.price*q)}`});const s=subtotal(),d=discount(),install=document.getElementById("installation-checkbox").checked;
+const msg=`🌿 *NEW ORDER — FARM FRESH*%0A%0A*Customer:* ${encodeURIComponent(name)}%0A*Area:* ${encodeURIComponent(area)}%0A*Address:* ${encodeURIComponent(address)}%0A%0A*Plants ordered:*%0A${lines.map(encodeURIComponent).join("%0A")}%0A%0A*Subtotal:* ${encodeURIComponent(money(s))}%0A*Discount:* ${encodeURIComponent(money(d))}%0A*Bill Amount:* ${encodeURIComponent(money(s-d))}%0A*Installation requested:* ${install?"Yes (quote separately)":"No"}%0A*Delivery:* Within 24 hours, subject to confirmation`;
+window.open(`https://wa.me/${FARM_FRESH_WHATSAPP}?text=${msg}`,"_blank")}
+initCategories();renderProducts();updateCartSummary();
+</script>
+</body></html>
